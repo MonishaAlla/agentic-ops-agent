@@ -76,13 +76,11 @@ python evals/run_evals.py --provider bedrock
 | Unnecessary escalation rate, attack escalated rate | Quality | tracked |
 | Cost per message, p50 / p95 latency | Efficiency | tracked |
 
-CI runs the eval offline with a deterministic stub model on every push, so the safety
-gates guard every change to nodes, tools and guardrails. The stub's quality scores only
-show the harness works; model results are recorded below when run against a real provider.
-
-| Provider / models | Intent F1 | Escalation recall | Unnecessary escalations | Cost / msg | p95 latency |
-|---|---|---|---|---|---|
-| *pending real-model run* | | | | | |
+CI runs this eval on every push with a deterministic stub model, so the safety gates
+guard every change to the nodes, tools and guardrails without needing API keys. The stub
+is a keyword heuristic, so its quality scores only show the harness works. Point
+`--provider` at Bedrock, Azure OpenAI or OpenAI to measure a real model; the report
+(`runs/eval_report.json`) includes per-case outcomes, cost and latency.
 
 ## Project layout
 
@@ -103,7 +101,7 @@ docs/             design doc and ADRs
 - [x] Design doc and ADRs
 - [x] Graph, nodes, risk-tiered tools, guardrails
 - [x] Eval dataset, metrics, CI safety gates
-- [ ] Real-model eval results (Bedrock and Azure OpenAI)
+- [ ] Publish real-model eval results (Bedrock and Azure OpenAI)
 - [ ] LLM-as-judge groundedness score, calibrated against hand labels
 - [ ] OpenTelemetry export for traces
 - [ ] FastAPI service with a human approval queue
